@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learn Hub - Plataforma Educacional sobre IA</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegação -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">AI Learn <span class="logo-highlight">Hub</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Início</a></li>
+                <li><a href="#chat" class="nav-link">Assistente</a></li>
+                <li><a href="#topics" class="nav-link">Tópicos</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#about" class="nav-link">Sobre</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="https://mgx-backend-cdn.metadl.com/generate/images/591233/2026-04-27/nno27ayaafmq/hero-banner-ai-brain.png" alt="AI Brain" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🤖 Plataforma Educacional com IA</div>
+            <h1 class="hero-title">
+                Aprenda sobre<br>
+                <span class="gradient-text">Inteligência Artificial</span>
+            </h1>
+            <p class="hero-subtitle">
+                Tire suas dúvidas sobre IA com nosso assistente virtual inteligente.
+                Explore conceitos de Machine Learning, Redes Neurais, Ética e muito mais.
+            </p>
+            <div class="hero-buttons">
+                <a href="#chat" class="btn btn-primary">
+                    <span>💬</span> Perguntar ao Assistente
+                </a>
+                <a href="#topics" class="btn btn-secondary">
+                    <span>📚</span> Explorar Tópicos
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="30">0</span>+
+                    <span class="stat-label">Respostas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="8">0</span>
+                    <span class="stat-label">Categorias</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="24">0</span>/7
+                    <span class="stat-label">Disponível</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="section chat-section" id="chat">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">💬 Assistente Virtual</span>
+                <h2 class="section-title">Pergunte sobre <span class="gradient-text">IA</span></h2>
+                <p class="section-subtitle">Digite sua dúvida e receba uma resposta detalhada sobre Inteligência Artificial</p>
+            </div>
+            <div class="chat-wrapper">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <img src="https://mgx-backend-cdn.metadl.com/generate/images/591233/2026-04-27/nno2z7aaafla/ai-chatbot-assistant.png" alt="AI Assistant" class="avatar-img">
+                            <span class="avatar-status"></span>
+                        </div>
+                        <div class="chat-header-info">
+                            <h3>AI Learn Assistant</h3>
+                            <span class="chat-status">🟢 Online — Pronto para ajudar</span>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Olá! 👋 Sou o assistente do <strong>AI Learn Hub</strong>. Estou aqui para responder suas dúvidas sobre Inteligência Artificial!</p>
+                                <p>Você pode me perguntar sobre:</p>
+                                <ul>
+                                    <li>O que é IA e como funciona</li>
+                                    <li>Machine Learning e Deep Learning</li>
+                                    <li>Redes Neurais e Transformers</li>
+                                    <li>Ética e riscos da IA</li>
+                                    <li>Aplicações no dia a dia</li>
+                                </ul>
+                                <span class="message-time">Agora</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-suggestions" id="chatSuggestions">
+                        <button class="suggestion-btn" data-question="O que é Inteligência Artificial?">O que é IA?</button>
+                        <button class="suggestion-btn" data-question="Como funciona Machine Learning?">Machine Learning</button>
+                        <button class="suggestion-btn" data-question="O que são Redes Neurais?">Redes Neurais</button>
+                        <button class="suggestion-btn" data-question="Quais são os riscos da IA?">Riscos da IA</button>
+                        <button class="suggestion-btn" data-question="O que é IA Generativa?">IA Generativa</button>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Digite sua pergunta sobre IA..." autocomplete="off">
+                        <button id="chatSend" class="chat-send-btn" aria-label="Enviar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="section topics-section" id="topics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📚 Tópicos</span>
+                <h2 class="section-title">Explore os <span class="gradient-text">Temas</span></h2>
+                <p class="section-subtitle">Navegue pelos principais assuntos cobertos pela nossa plataforma</p>
+            </div>
+            <div class="topics-grid">
+                <div class="topic-card" data-category="História da IA">
+                    <div class="topic-icon">📜</div>
+                    <h3>História da IA</h3>
+                    <p>Da Conferência de Dartmouth aos dias atuais. Conheça a evolução da Inteligência Artificial.</p>
+                    <span class="topic-count">3 artigos</span>
+                </div>
+                <div class="topic-card" data-category="O que é IA">
+                    <div class="topic-icon">🧠</div>
+                    <h3>O que é IA</h3>
+                    <p>Conceitos fundamentais, tipos de IA e como os sistemas inteligentes funcionam.</p>
+                    <span class="topic-count">3 artigos</span>
+                </div>
+                <div class="topic-card" data-category="Machine Learning">
+                    <div class="topic-icon">⚙️</div>
+                    <h3>Machine Learning</h3>
+                    <p>Aprendizado supervisionado, não supervisionado e por reforço explicados de forma simples.</p>
+                    <span class="topic-count">4 artigos</span>
+                </div>
+                <div class="topic-card" data-category="Redes Neurais">
+                    <div class="topic-icon">🔗</div>
+                    <h3>Redes Neurais</h3>
+                    <p>Deep Learning, Transformers, GPT e como as redes neurais revolucionaram a IA.</p>
+                    <span class="topic-count">3 artigos</span>
+                </div>
+                <div class="topic-card" data-category="IA Generativa">
+                    <div class="topic-icon">✨</div>
+                    <h3>IA Generativa</h3>
+                    <p>ChatGPT, DALL-E, Midjourney e a revolução da criação de conteúdo por IA.</p>
+                    <span class="topic-count">2 artigos</span>
+                </div>
+                <div class="topic-card" data-category="Ética e Riscos">
+                    <div class="topic-icon">⚖️</div>
+                    <h3>Ética e Riscos</h3>
+                    <p>Viés algorítmico, deepfakes, privacidade e os desafios éticos da IA moderna.</p>
+                    <span class="topic-count">4 artigos</span>
+                </div>
+                <div class="topic-card" data-category="Aplicações">
+                    <div class="topic-icon">🏢</div>
+                    <h3>Aplicações</h3>
+                    <p>IA na saúde, educação, empresas e mercado de trabalho.</p>
+                    <span class="topic-count">4 artigos</span>
+                </div>
+                <div class="topic-card" data-category="Futuro da IA">
+                    <div class="topic-icon">🚀</div>
+                    <h3>Futuro da IA</h3>
+                    <p>AGI, tendências, regulamentação e o que esperar dos próximos anos.</p>
+                    <span class="topic-count">2 artigos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">❓ Perguntas Frequentes</span>
+                <h2 class="section-title">FAQ sobre <span class="gradient-text">IA</span></h2>
+                <p class="section-subtitle">As perguntas mais comuns sobre Inteligência Artificial</p>
+            </div>
+            <div class="faq-container" id="faqContainer">
+                <!-- FAQ items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">ℹ️ Sobre o Projeto</span>
+                    <h2 class="section-title">AI Learn <span class="gradient-text">Hub</span></h2>
+                    <p class="about-text">
+                        O <strong>AI Learn Hub</strong> é uma plataforma educacional desenvolvida como projeto acadêmico 
+                        de extensão, com o objetivo de democratizar o conhecimento sobre Inteligência Artificial.
+                    </p>
+                    <p class="about-text">
+                        Nosso assistente virtual utiliza uma base de conhecimento estruturada com mais de 30 respostas 
+                        detalhadas sobre os principais temas de IA, desde conceitos básicos até tópicos avançados como 
+                        Deep Learning, Ética e Regulamentação.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="feature-icon">🎓</span>
+                            <div>
+                                <h4>Educacional</h4>
+                                <p>Conteúdo acessível para todos os níveis de conhecimento</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">🌐</span>
+                            <div>
+                                <h4>Extensão Comunitária</h4>
+                                <p>Impacto social através da educação tecnológica</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">💡</span>
+                            <div>
+                                <h4>Interativo</h4>
+                                <p>Aprenda fazendo perguntas ao assistente virtual</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">📱</span>
+                            <div>
+                                <h4>Responsivo</h4>
+                                <p>Acesse de qualquer dispositivo, a qualquer momento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://mgx-backend-cdn.metadl.com/generate/images/591233/2026-04-27/nno3ciqaafma/ai-education-future.png" alt="AI Education" class="about-img">
+                    <div class="about-image-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">AI Learn <span class="logo-highlight">Hub</span></span>
+                    <p class="footer-desc">Plataforma Educacional com IA Local para Esclarecimento de Dúvidas sobre Inteligência Artificial</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <a href="#hero">Início</a>
+                    <a href="#chat">Assistente</a>
+                    <a href="#topics">Tópicos</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#about">Sobre</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Temas</h4>
+                    <a href="#topics">Machine Learning</a>
+                    <a href="#topics">Redes Neurais</a>
+                    <a href="#topics">IA Generativa</a>
+                    <a href="#topics">Ética da IA</a>
+                    <a href="#topics">Aplicações</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 AI Learn Hub — Projeto Acadêmico </p>
+                <p>Assistente Virtual Educacional sobre Inteligência Artificial</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Topic Modal -->
+    <div class="modal-overlay" id="topicModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tópico</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
